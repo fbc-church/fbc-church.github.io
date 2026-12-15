@@ -1,0 +1,17 @@
+---
+layout: default
+title: Sermons
+permalink: /sermons/
+description: "All of our sermons are available on our YouTube channel."
+---
+{% include page-hero.html slot="sermons" title="Sermons" %}
+
+<section class="gray center">
+  <div class="in">
+    <p>All of our sermons are available on our YouTube channel.</p>
+    {% include sermon-player.html %}
+    <a class="btn" href="{{ site.data.settings.sermons_url }}" rel="noopener">Hear a Sermon</a>
+  </div>
+</section>
+
+{% include feature-quote.html p="22.5" text="The reading of the Scriptures, preaching, and hearing the Word of God … are all parts of religious worship of God, to be performed in obedience to him, with understanding, faith, reverence, and godly fear …" %}
