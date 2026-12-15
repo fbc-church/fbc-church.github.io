@@ -1,0 +1,16 @@
+{%- assign s = site.data.settings -%}
+<section class="reveal">
+  <div class="in">
+    <div class="split">
+      <div>
+        <h2>Find Us!</h2>
+        <p>Please visit us for any of our scheduled events or services! We would love to share with you about the saving grace we have found in Jesus Christ through God’s Word.</p>
+        <p>{{ s.address_line }}, {{ s.city_state_zip }}<br>
+          <a href="tel:{{ s.phone | remove: '(' | remove: ')' | remove: ' ' | remove: '-' | prepend: '+1' }}">{{ s.phone }}</a><br>
+          <a href="mailto:{{ s.email }}">{{ s.email }}</a></p>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query={{ s.address_line | append: ', ' | append: s.city_state_zip | url_encode }}" rel="noopener">Directions</a>
+      </div>
+      {% include photo.html slot="find_us" label="map or the building entrance" %}
+    </div>
+  </div>
+</section>

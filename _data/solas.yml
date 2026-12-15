@@ -1,0 +1,25 @@
+# The Five Solas pop-ups (What We Believe and Home pages).
+# "says" comes from the elders' own writing.
+# Edit through Pages CMS ("Five Solas pop-ups").
+solas:
+  - latin: Sola Scriptura
+    english: Scripture Alone
+    says:
+      - Of the five Solas, Sola Scriptura is foundational. All of the other Solas rest on Sola Scriptura.
+      - Inerrant infallible Scripture breathed out by God is alone the basis for Christian faith and practice.
+  - latin: Solus Christus
+    english: Christ Alone
+    says:
+      - We are saved in Christ alone.
+  - latin: Sola Gratia
+    english: Grace Alone
+    says:
+      - We are saved by grace alone.
+  - latin: Sola Fide
+    english: Faith Alone
+    says:
+      - We are saved through faith alone.
+  - latin: Soli Deo Gloria
+    english: Glory to God Alone
+    says:
+      - We are saved for the glory of God alone.

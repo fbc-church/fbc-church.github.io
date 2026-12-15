@@ -1,0 +1,5 @@
+{%- comment -%} Page title, then a large photo. Usage: include page-hero.html slot="about" title="About Us" {%- endcomment -%}
+<section class="page-head center">
+  <div class="in"><h1>{{ include.title }}</h1>{% if include.sub %}<p class="sub">{{ include.sub }}</p>{% endif %}</div>
+</section>
+{% include wide-photo.html slot=include.slot eager=true %}

@@ -1,0 +1,36 @@
+{%- assign s = site.data.settings -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Church",
+  "name": {{ s.church_name | jsonify }},
+  "url": {{ site.url | jsonify }},
+  "telephone": {{ s.phone | jsonify }},
+  "email": {{ s.email | jsonify }},
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": {{ s.address_line | jsonify }},
+    "addressLocality": "Freedom",
+    "addressRegion": "NY",
+    "postalCode": "14065",
+    "addressCountry": "US"
+  },
+  "event": [
+    {%- for svc in s.services %}
+    {
+      "@type": "Event",
+      "name": {{ svc.name | jsonify }},
+      "eventSchedule": {
+        "@type": "Schedule",
+        "repeatFrequency": "P1W",
+        "byDay": "https://schema.org/{{ svc.day }}",
+        "startTime": {{ svc.start | jsonify }},
+        "scheduleTimezone": "America/New_York"
+      },
+      "location": { "@type": "Place", "name": {{ s.church_name | jsonify }}, "address": {{ s.address_line | append: ", " | append: s.city_state_zip | jsonify }} }
+    }{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  ],
+  "sameAs": [{{ s.youtube_url | jsonify }}, {{ s.facebook_url | jsonify }}]
+}
+</script>

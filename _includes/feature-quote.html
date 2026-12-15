@@ -1,0 +1,11 @@
+{%- comment -%}
+  A dark highlight band with a 1689 Confession quotation, styled like the Home page's
+  "What We Believe" panel. Use sparingly: at most one per page.
+  Usage: include feature-quote.html p="22.5" text="…"
+{%- endcomment -%}
+<section class="dark center">
+  <div class="in narrow reveal">
+    <p class="scripture small">“{{ include.text }}”</p>
+    <p class="cite"><a href="{{ '/confession/' | relative_url }}#chapter-{{ include.p | replace: '.', '-' }}">1689 Baptist Confession of Faith, {{ include.p }}</a></p>
+  </div>
+</section>

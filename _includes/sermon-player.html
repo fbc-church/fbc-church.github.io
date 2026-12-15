@@ -1,0 +1,16 @@
+{%- comment -%}
+  Shows the newest video from the church's YouTube channel. YouTube's
+  privacy-enhanced player (youtube-nocookie.com) is loaded just before it
+  scrolls into view, so one tap plays the sermon in every browser.
+  "UU..." is the channel's automatic "all uploads" playlist.
+  On page load, the newest video's thumbnail and title are looked up from
+  YouTube (no cookies) so visitors see which sermon it is.
+{%- endcomment -%}
+<div class="video">
+  <button type="button" class="video-play" data-playlist="UUf_sQnZMddW3t73GWWN9Hcw" aria-label="Play the latest sermon">
+    <img class="video-thumb" alt="" hidden>
+    <span class="play-icon" aria-hidden="true"></span>
+    <span class="video-label">Play the latest sermon</span>
+  </button>
+</div>
+<p class="video-title" hidden></p>

@@ -1,0 +1,32 @@
+# Site-wide technical settings. Editors never need to touch this file.
+# Church details, service times and the banner live in _data/settings.yml
+# (edited through Pages CMS).
+
+title: Freedom Baptist Church
+description: "Freedom Baptist Church: A Reformed Fellowship. 438 Freedom Rd, Freedom, NY 14065."
+
+# Address of the finished site. Used for sharing previews and search engines.
+url: "https://www.freedombaptistwny.com"
+# Leave empty if the repository is named <account>.github.io or once the
+# custom domain is connected. Set to "/<repository-name>" only while testing
+# on a https://<account>.github.io/<repository-name>/ address.
+baseurl: ""
+
+timezone: America/New_York
+permalink: pretty
+markdown: kramdown
+
+plugins:
+  - jekyll-redirect-from
+
+exclude:
+  - README.md
+  - EDITING-GUIDE.md
+  - SETUP-GUIDE.md
+  - FOR-THE-ELDERS.md
+  - REGISTRATION-PLAN.md
+  - tools
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .pages.yml

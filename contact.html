@@ -1,0 +1,27 @@
+---
+layout: default
+title: Contact
+permalink: /contact/
+redirect_from: [/contact-8, /contact-8/]
+description: "Please visit us for any of our scheduled events or services! 438 Freedom Rd, Freedom, NY 14065. (585) 496-4539."
+---
+{%- assign wte = site.data.text.what_to_expect -%}
+{% include map-hero.html title="Contact" %}
+
+{%- if wte and wte != "" %}
+<section id="what-to-expect">
+  <div class="in narrow wte">
+    <h2>What to Expect</h2>
+    {{ wte | markdownify }}
+  </div>
+</section>
+{%- elsif site.data.settings.draft_mode %}
+<section>
+  <div class="in narrow">
+    <h2>What to Expect</h2>
+    {% include still-needed.html text="What to Expect: dress, length of service, children, accessibility, the Lord’s Supper" %}
+  </div>
+</section>
+{%- endif %}
+
+{% include find-us.html %}

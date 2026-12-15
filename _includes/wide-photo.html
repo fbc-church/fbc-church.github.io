@@ -1,0 +1,7 @@
+{%- comment -%} Large rounded photo, framed by white space. Usage: include wide-photo.html slot="about" eager=true {%- endcomment -%}
+{%- assign p = site.data.photos[include.slot] -%}
+{%- if p.image and p.image != "" -%}
+<div class="wide-photo {{ include.class }}">
+  <div class="frame"><img src="{{ p.image | relative_url }}" alt="{{ p.description | escape }}" data-parallax {% if include.eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async"></div>
+</div>
+{%- endif -%}

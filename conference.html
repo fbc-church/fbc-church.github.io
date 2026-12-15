@@ -1,0 +1,141 @@
+---
+layout: default
+title: Conference
+permalink: /conference/
+image: /media/made-in-his-image-poster.jpg
+description: "Made in His Image: The Christian, the Embryo, and the Moral Crisis of IVF. A biblical conference on IVF, human life, and the image of God. August 13–14, 2027, at Freedom Baptist Church, Freedom, NY."
+---
+{%- assign c = site.data.conference -%}
+{%- assign s = site.data.settings -%}
+{%- if c.show %}
+{%- assign hp = site.data.photos.conference -%}
+<section class="hero-photo center">
+  {%- if hp.image and hp.image != "" %}
+  <div class="hero-photo-media"><img src="{{ hp.image | relative_url }}" alt="{{ hp.description | escape }}" data-parallax fetchpriority="high" decoding="async"></div>
+  {%- endif %}
+  <div class="in narrow">
+    {%- if c.eyebrow != "" %}<p class="eyebrow">{{ c.eyebrow }}</p>{% endif %}
+    <h1>{{ c.title }}</h1>
+    {%- if c.subtitle != "" %}<p class="sub">{{ c.subtitle }}</p>{% endif %}
+    <p class="conf-date">{{ c.date }}</p>
+    {%- if c.days != "" or c.time != "" %}<p class="conf-days">{{ c.days }}{% if c.time and c.time != "" %} · {{ c.time }}{% endif %}</p>{% endif %}
+    {%- if c.cost and c.cost != "" %}<p class="conf-days">{{ c.cost }}</p>{% endif %}
+    <div class="row">
+      {%- if c.registration_link and c.registration_link != "" %}
+      <a class="btn light" href="{{ c.registration_link }}" rel="noopener">Register</a>
+      {%- elsif c.status != "" %}
+      <p class="conf-status">{{ c.status }}</p>
+      {%- endif %}
+    </div>
+  </div>
+</section>
+
+{%- if c.purpose != "" %}
+<section class="center">
+  <div class="in narrow">
+    {%- if c.theme != "" %}<p class="eyebrow">{{ c.theme }}</p>{% endif %}
+    <p class="statement">{{ c.purpose }}</p>
+  </div>
+</section>
+{%- endif %}
+
+{%- if c.speakers and c.speakers.size > 0 %}
+<section>
+  <div class="in">
+    <h2 class="center">Featured Speakers</h2>
+    <div class="three speakers">
+      {%- for sp in c.speakers %}
+      <div class="speaker">
+        {%- if sp.photo and sp.photo != "" %}<img class="photo sq" src="{{ sp.photo | relative_url }}" alt="{{ sp.name }}" loading="lazy" decoding="async">{% endif %}
+        <h3>{{ sp.name }}</h3>
+        {%- if sp.note and sp.note != "" %}<p class="speaker-note">{{ sp.note }}</p>{% endif %}
+        <p>{{ sp.church }}{% if sp.place and sp.place != "" %}<br>{{ sp.place }}{% endif %}</p>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+{%- if c.schedule and c.schedule.size > 0 %}
+<section class="gray">
+  <div class="in narrow">
+    <h2 class="center">Sessions</h2>
+    <ul class="schedule">
+      {%- for item in c.schedule %}<li><b>{{ item.when }}</b><span>{{ item.where }}</span></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+{%- endif %}
+
+{%- if c.topics and c.topics.size > 0 %}
+<section>
+  <div class="in">
+    <h2 class="center">What We Will Explore</h2>
+    <ul class="topics">
+      {%- for t in c.topics %}<li>{{ t }}</li>{% endfor %}
+    </ul>
+  </div>
+</section>
+{%- endif %}
+
+<section class="gray">
+  <div class="in">
+    <div class="split">
+      {%- if c.poster and c.poster != "" %}
+      <img class="poster" src="{{ c.poster | relative_url }}" alt="{{ c.poster_description | escape }}" loading="lazy" decoding="async">
+      {%- endif %}
+      <div>
+        <p class="eyebrow">Hosted by</p>
+        <h2>{{ s.church_name }}</h2>
+        <p>{{ s.tagline }}<br>{{ s.address_line }}, {{ s.city_state_zip }}</p>
+        <p class="conf-when"><b>{{ c.date }}</b><br>{{ c.days }}{% if c.cost and c.cost != "" %}<br>{{ c.cost }}{% endif %}</p>
+        {%- if c.registration_link and c.registration_link != "" %}
+        <a class="btn" href="{{ c.registration_link }}" rel="noopener">Register</a>
+        {%- else %}
+        {%- if c.status != "" %}<p>{{ c.status }}</p>{% endif %}
+        {%- endif %}
+        <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query={{ s.address_line | append: ', ' | append: s.city_state_zip | url_encode }}" rel="noopener">Directions</a>
+        {%- if c.poster and c.poster != "" %}
+        <p><a class="more" href="{{ c.poster | relative_url }}">Download the poster</a></p>
+        {%- endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{%- if c.scripture != "" %}
+<section class="dark center">
+  <div class="in narrow">
+    <p class="scripture">“{{ c.scripture }}”</p>
+    <p class="cite">{{ c.scripture_ref }}</p>
+  </div>
+</section>
+{%- endif %}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "name": {{ c.title | append: ": " | append: c.subtitle | jsonify }},
+  "description": {{ c.description | jsonify }},
+  "startDate": {{ c.start_date | date: "%Y-%m-%d" | jsonify }},
+  "endDate": {{ c.end_date | date: "%Y-%m-%d" | jsonify }},
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "eventStatus": "https://schema.org/EventScheduled",
+  {%- if c.cost != "" %}"isAccessibleForFree": true,{% endif %}
+  {%- if c.registration_link != "" %}"offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "url": {{ c.registration_link | jsonify }}, "availability": "https://schema.org/InStock" },{% endif %}
+  {%- if c.poster != "" %}"image": [{{ c.poster | absolute_url | jsonify }}],{% endif %}
+  "location": { "@type": "Place", "name": {{ s.church_name | jsonify }}, "address": { "@type": "PostalAddress", "streetAddress": {{ s.address_line | jsonify }}, "addressLocality": "Freedom", "addressRegion": "NY", "postalCode": "14065", "addressCountry": "US" } },
+  "organizer": { "@type": "Organization", "name": {{ s.church_name | jsonify }}, "url": {{ site.url | jsonify }} },
+  "performer": [{% for sp in c.speakers %}{ "@type": "Person", "name": {{ sp.name | jsonify }} }{% unless forloop.last %},{% endunless %}{% endfor %}]
+}
+</script>
+{%- else %}
+<section class="center">
+  <div class="in narrow">
+    <h1>Conference</h1>
+    <p><a class="more" href="{{ '/calendar/' | relative_url }}">Calendar</a></p>
+  </div>
+</section>
+{%- endif %}

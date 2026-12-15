@@ -1,0 +1,50 @@
+# ─────────────────────────────────────────────────────────────
+#  Church details, service times and the announcement banner.
+#  Edit this through Pages CMS ("Church details and times").
+# ─────────────────────────────────────────────────────────────
+
+# DRAFT MODE: while on, every page shows a "draft preview" note, search
+# engines are told not to list the site, and gray/dashed boxes show where
+# photos and text are still missing. Turn OFF on launch day.
+draft_mode: true
+
+church_name: Freedom Baptist Church
+tagline: A Reformed Fellowship
+
+address_line: 438 Freedom Rd
+city_state_zip: Freedom, NY 14065
+phone: (585) 496-4539
+email: freedombaptistchurch21@yahoo.com
+
+youtube_url: https://www.youtube.com/@freedombaptistchurch-wz1kf
+sermons_url: https://www.youtube.com/@freedombaptistchurch-wz1kf/streams
+facebook_url: https://www.facebook.com/profile.php?id=61568675203586
+
+# Weekly services, shown on the Home page and the Calendar page.
+services:
+  - name: Sunday School
+    time: 10:00am
+    day: Sunday
+    start: "10:00"
+  - name: Sunday Worship
+    time: 11:00am
+    day: Sunday
+    start: "11:00"
+  - name: Wednesday Prayer and Bible Study
+    time: 7:00pm
+    day: Wednesday
+    start: "19:00"
+    note: Potluck meal at 6:00pm
+
+# Main button on the Home page (the elders may change the wording).
+visit_button: Please visit us
+
+# Announcement banner across the top of the Home page.
+banner_on: true
+banner_text: Made in His Image · August 13–14, 2027 · Registration is open
+banner_link: /conference/
+
+# Scripture pop-ups from Blue Letter Bible on every page (true = on, false = off)
+scripture_popups: true
+# Translation shown in the pop-ups: NKJV, KJV, NASB20, NASB95, LSB, ESV, CSB
+bible_translation: NKJV

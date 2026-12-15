@@ -1,0 +1,18 @@
+{%- comment -%} The Five Solas with pop-ups. Usage: include solas.html latin=true {%- endcomment -%}
+<ul class="solas{% if include.latin %} latin{% endif %}">
+  {%- for s in site.data.solas.solas %}
+  {%- assign id = s.latin | slugify | prepend: "sola-" | append: include.suffix %}
+  <li><button type="button" class="sola-btn" data-pop="{{ id }}">{% if include.latin %}<span>{{ s.latin }}</span>{% endif %}{{ s.english }}</button>
+    <div id="{{ id }}" hidden>
+      <p class="pop-latin">{{ s.latin }}</p>
+      <p class="pop-eng">{{ s.english }}</p>
+      {%- for line in s.says %}
+      <p>{{ line }}</p>
+      {%- endfor %}
+      {%- if s.confession %}
+      <p class="pop-conf">“{{ s.confession }}”<a href="{{ '/confession/' | relative_url }}#chapter-{{ s.paragraph | replace: '.', '-' }}">1689 Confession, {{ s.paragraph }}</a></p>
+      {%- endif %}
+    </div>
+  </li>
+  {%- endfor %}
+</ul>

@@ -1,0 +1,19 @@
+# ─────────────────────────────────────────────────────────────
+#  Elders shown under "Our Staff" on the About Us page.
+#  Edit this through Pages CMS ("Elders").
+# ─────────────────────────────────────────────────────────────
+staff:
+  - name: James Cook
+    title: Elder
+    photo: /media/elder-james-cook.jpg
+    link_text: Behold the Glory Ministries
+    link_url: https://beholdthegloryministries.org
+    bio: James and Claire Cook serve at Freedom Baptist Church attending with their six children. James was installed as an elder on May 17, 2026 and serves as the lead pastor. In addition to pastoring at Freedom, James also runs Behold the Glory Ministries evangelizing and giving a voice to the unborn at colleges and clinics in the Western New York area.
+  - name: Tom Meyer
+    title: Elder
+    photo: /media/elder-tom-meyer.jpg
+    bio: Tom has served faithfully in our church since early on in the church "reboot." A careful and wise advisor from his deep and intimate knowledge of scripture, Tom is a blessing to the Body of Christ. On top of his biblical knowledge, Tom spends considerable amounts of time utilizing his handyman skills in the maintenance and improvement of our church building.
+  - name: Ryan Bechdel
+    title: Elder
+    photo: /media/elder-ryan-bechdel.jpg
+    bio: Ryan and his wife Kristen serve at Freedom Baptist Church attending with their two boys. Ryan is a graduate of Reformed Baptist Seminary.

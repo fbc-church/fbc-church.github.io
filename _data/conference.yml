@@ -1,0 +1,61 @@
+# ─────────────────────────────────────────────────────────────
+#  Conference page. When "show" is off, the page is hidden from
+#  the menu. Edit this through Pages CMS ("Conference").
+#  Wording is taken from the conference poster.
+# ─────────────────────────────────────────────────────────────
+show: true
+eyebrow: A Biblical Conference on IVF, Human Life & the Image of God
+title: Made in His Image
+subtitle: The Christian, the Embryo, and the Moral Crisis of IVF
+theme: Truth. Compassion. Scripture. Life.
+purpose: Equipping the church to defend the image of God and protect the most vulnerable.
+description: A biblical conference on IVF, human life, and the image of God.
+
+date: August 13–14, 2027
+days: Friday & Saturday · 2-Day Conference
+time: ""
+# Sessions, as listed on the registration form.
+schedule:
+  - when: Friday, 6pm
+    where: Freedom Baptist Church
+  - when: Saturday, 9am
+    where: IVF clinic
+  - when: Saturday, 1pm
+    where: Freedom Baptist Church
+# First and last day, used by Google and to hide the banner afterwards.
+start_date: 2027-08-13
+end_date: 2027-08-14
+
+speakers:
+  - name: Jon Speed
+    note: ""
+    church: Elder, By the Word Baptist Church
+    place: Azle, TX
+  - name: Dr. Josh Holler
+    note: Misconceiving IVF
+    church: First Baptist Church St. John
+    place: St. Louis, MO
+  - name: Kriss Martenson
+    note: Voice for the Voiceless
+    church: Grace Baptist Church
+    place: West Valley City, UT
+
+topics:
+  - What Is IVF?
+  - The Children Left Behind
+  - What Is the Embryo?
+  - A Good Desire, a Wrong Method
+  - Known by God
+  - Procreation by Design
+  - The Children We Choose
+  - The Gospel for the Broken
+
+scripture: Thou hast covered me in my mother’s womb.
+scripture_ref: Psalm 139:13
+
+poster: /media/made-in-his-image-poster.jpg
+poster_description: "Made in His Image conference poster: August 13–14, 2027, featuring Jon Speed, Dr. Josh Holler and Kriss Martenson, hosted by Freedom Baptist Church"
+
+cost: There is no cost to attend.
+status: Registration is open.
+registration_link: https://forms.gle/Bxsrhhw8imYm93Lv9

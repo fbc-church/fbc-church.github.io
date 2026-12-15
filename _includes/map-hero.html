@@ -1,0 +1,18 @@
+{%- comment -%}
+  Contact page header: a still map of the church's location (no Google, no cookies).
+  The church sits in the exact center of media/map-freedom.jpg, so the pin is drawn at 50% / 50%.
+  Map data © OpenStreetMap contributors: this credit must stay visible.
+{%- endcomment -%}
+{%- assign s = site.data.settings -%}
+{%- capture dir %}https://www.google.com/maps/search/?api=1&amp;query={{ s.address_line | append: ', ' | append: s.city_state_zip | url_encode }}{% endcapture -%}
+<section class="page-head center">
+  <div class="in"><h1>{{ include.title }}</h1><p class="sub">{{ s.address_line }}, {{ s.city_state_zip }}</p></div>
+</section>
+<div class="wide-photo map-hero">
+  <div class="frame">
+    <img src="{{ '/media/map-freedom.jpg' | relative_url }}" alt="Map showing {{ s.church_name }} on Freedom Road in Freedom, New York, near State Highway 98" fetchpriority="high" decoding="async">
+    <div class="map-pin" aria-hidden="true"><span class="map-label">{{ s.church_name }}</span><span class="map-dot"></span></div>
+    <a class="btn light map-btn" href="{{ dir }}" rel="noopener">Get Directions</a>
+    <small class="map-credit">Map data © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> contributors</small>
+  </div>
+</div>

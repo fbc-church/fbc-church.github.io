@@ -1,0 +1,52 @@
+# ─────────────────────────────────────────────────────────────
+#  Photos used around the site. Upload through Pages CMS ("Photos").
+#  Always fill in the description: it is read aloud to blind visitors.
+#  Leave a photo empty and that spot falls back to a plain colored band.
+# ─────────────────────────────────────────────────────────────
+home_top:
+  image: /media/building-summer.jpg
+  description: Freedom Baptist Church, a white church building with a stained glass window, on a sunny day
+wednesday:
+  image: /media/wednesday-meal.jpg
+  description: Tables set for a meal in the church fellowship hall
+believe:
+  image: /media/stained-glass.jpg
+  description: The church's stained glass window, lit from outside
+find_us:
+  image: /media/building-winter.jpg
+  description: Freedom Baptist Church in winter, with the church sign out front
+about:
+  image: /media/building-winter.jpg
+  description: Freedom Baptist Church in winter, with the church sign out front
+believe_page:
+  image: /media/stained-glass.jpg
+  description: The church's stained glass window, lit from outside
+calendar:
+  image: /media/fellowship-hall.jpg
+  description: The fellowship hall with long tables and chairs
+contact:
+  image: /media/entrance.jpg
+  description: The church entrance, looking toward the front doors
+sermons:
+  image: /media/sanctuary.jpg
+  description: The sanctuary, with the pulpit and a wooden cross on the wall
+# Free stock photo (Unsplash License) by Aaron Burden: https://unsplash.com/photos/9zsHNt5OpqE
+covenant:
+  image: /media/stock-open-bible.jpg
+  description: An open Bible resting on a stone outdoors
+# Free stock photo (Unsplash License) by Aditya Romansa: https://unsplash.com/photos/5zp0jym2w9M
+conference:
+  image: /media/stock-newborn-hand.jpg
+  description: A parent's hand holding a newborn baby's hand
+# Free stock photo (Unsplash License) by Olga Tutunaru: https://unsplash.com/photos/plbb7pkEjkQ
+confession:
+  image: /media/stock-book-pages.jpg
+  description: The pages of an open book, fanned out
+# Free stock photo (Unsplash License) by Andrew Seaman: https://unsplash.com/photos/ZwaqicZOAgc
+constitution:
+  image: /media/stock-church-pews.jpg
+  description: Rows of wooden church pews
+# Same free stock photo as the Covenant page (Aaron Burden, Unsplash License)
+catechism:
+  image: /media/stock-open-bible.jpg
+  description: An open Bible resting outdoors

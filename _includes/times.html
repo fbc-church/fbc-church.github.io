@@ -1,0 +1,5 @@
+<div class="times">
+  {%- for svc in site.data.settings.services %}
+  <div><span>{{ svc.name }}</span><b>{{ svc.time }}</b>{% if svc.note and svc.note != "" %}<small>{{ svc.note }}</small>{% endif %}</div>
+  {%- endfor %}
+</div>

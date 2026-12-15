@@ -1,0 +1,94 @@
+---
+layout: default
+title: Home
+description: "Freedom Baptist Church: A Reformed Fellowship. Sunday School 10:00am, Sunday Worship 11:00am, Wednesday Prayer and Bible Study 7:00pm. 438 Freedom Rd, Freedom, NY 14065."
+---
+{%- assign s = site.data.settings -%}
+{%- assign wed = site.data.settings.services | where: "day", "Wednesday" | first -%}
+
+<section class="hero center">
+  <div class="in">
+    <p class="eyebrow">{{ s.tagline }}</p>
+    <h1>{{ s.church_name }}</h1>
+    <p class="sub">{{ s.address_line }}, {{ s.city_state_zip }}</p>
+    {% include times.html %}
+    <div class="row">
+      <a class="btn" href="{{ '/contact/' | relative_url }}">{{ s.visit_button }}</a>
+      <a class="more" href="{{ '/sermons/' | relative_url }}">Hear a Sermon</a>
+    </div>
+  </div>
+</section>
+{% include wide-photo.html slot="home_top" eager=true %}
+
+<section class="center reveal">
+  <div class="in narrow">
+    <p class="eyebrow">Purpose Statement</p>
+    <p class="statement">The purpose of the church is to glorify the God of the Scriptures in promoting His worship, evangelizing sinners, and edifying saints.</p>
+  </div>
+</section>
+
+<section class="gray">
+  <div class="in">
+    <div class="tiles">
+      <div class="tile reveal">
+        <h2>Biblically Rooted</h2>
+        <p>We hold to the inerrancy and sufficiency of Scripture and to it as the foundation for all our doctrine and practices. Careful exposition of Scripture is the center of our worship.</p>
+      </div>
+      <div class="tile reveal">
+        <h2>Church Family</h2>
+        <p>We believe that the Biblical church is a family that acts like one! We strive to maintain a close knit congregation that supports and holds one another accountable.</p>
+      </div>
+    </div>
+    <p class="center"><a class="more" href="{{ '/about/' | relative_url }}">More About Us</a></p>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="in">
+    <div class="split">
+      {% include photo.html slot="wednesday" label="the Wednesday meal" %}
+      <div>
+        <h2>Wednesday Nights</h2>
+        <p>The whole family is welcome to come, enjoy a meal, fellowship, prayer, and study of God’s word.</p>
+        {%- if wed %}
+        <ul class="mini-times">
+          {%- if wed.note and wed.note != "" %}<li>{{ wed.note }}</li>{% endif %}
+          <li>{{ wed.name }} at {{ wed.time }}</li>
+        </ul>
+        {%- endif %}
+        <a class="more" href="{{ '/calendar/' | relative_url }}">Calendar</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dark center">
+  <div class="in narrow reveal">
+    <p class="eyebrow">What We Believe</p>
+    <p class="scripture">“The Holy Scripture is the only sufficient, certain, and infallible rule of all saving knowledge, faith, and obedience.”</p>
+    <p class="cite"><a href="{{ '/confession/#chapter-1-1' | relative_url }}">The 1689 Baptist Confession of Faith, 1.1</a></p>
+  </div>
+  <div class="in reveal">
+    {% include solas.html suffix="-home" %}
+    <p><a class="more" href="{{ '/what-we-believe/' | relative_url }}">Learn More</a></p>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="in narrow center">
+    <p class="eyebrow">Church Covenant</p>
+    <p class="scripture small">Having been led as we believe by the Spirit of God to receive the Lord Jesus Christ as our Lord and Savior, and on the profession of our faith, having been baptized in the name of the Father, and of the Son, and of the Holy Spirit, we do now in the presence of God and his assembly most solemnly and joyfully enter into covenant with one another as one body in Christ.</p>
+    <a class="more" href="{{ '/covenant/' | relative_url }}">Read More</a>
+  </div>
+</section>
+
+<section class="gray center">
+  <div class="in reveal">
+    <h2>Sermons</h2>
+    <p>All of our sermons are available on our YouTube channel.</p>
+    {% include sermon-player.html %}
+    <a class="btn" href="{{ s.sermons_url }}" rel="noopener">Hear a Sermon</a>
+  </div>
+</section>
+
+{% include find-us.html %}

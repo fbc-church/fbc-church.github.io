@@ -1,0 +1,9 @@
+{%- comment -%}
+  A short quotation from the 1689 Confession (public domain), linked to its paragraph.
+  Usage: include confession-quote.html p="22.5" text="The reading of the Scriptures …"
+  Quote word for word from /confession/; mark any cut with …
+{%- endcomment -%}
+<figure class="conf-quote reveal">
+  <blockquote><p>“{{ include.text }}”</p></blockquote>
+  <figcaption><a href="{{ '/confession/' | relative_url }}#chapter-{{ include.p | replace: '.', '-' }}">1689 Baptist Confession of Faith, {{ include.p }}</a></figcaption>
+</figure>

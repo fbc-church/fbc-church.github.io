@@ -1,0 +1,58 @@
+---
+layout: default
+title: Calendar
+permalink: /calendar/
+redirect_from: [/general-7, /general-7/]
+description: "Weekly services: Sunday School 10:00am, Sunday Worship 11:00am, Wednesday Prayer and Bible Study 7:00pm."
+---
+{%- assign draft = site.data.settings.draft_mode -%}
+{%- assign today = site.time | date: "%Y-%m-%d" -%}
+{% include page-hero.html slot="calendar" title="Calendar" %}
+
+<section>
+  <div class="in">
+    <h2>Weekly Services</h2>
+    {% include times.html %}
+  </div>
+</section>
+
+{% include feature-quote.html p="22.7" text="… he hath particularly appointed one day in seven for a sabbath to be kept holy unto him, which … from the resurrection of Christ was changed into the first day of the week, which is called the Lord's day …" %}
+
+<section class="gray">
+  <div class="in narrow">
+    <h2>Weekly Events</h2>
+    {%- for ev in site.data.events.weekly %}
+      {%- if ev.description != "" or draft %}
+      <div class="event">
+        <h3>{{ ev.name }}</h3>
+        {%- if ev.description != "" %}<p>{{ ev.description }}</p>{% endif %}
+        {%- if ev.description == "" and ev.still_needed %}{% include still-needed.html text=ev.still_needed %}{% endif %}
+      </div>
+      {%- endif %}
+    {%- endfor %}
+  </div>
+</section>
+
+{%- assign upcoming = site.data.events.upcoming | sort: "date" -%}
+{%- capture events_html -%}
+  {%- for ev in upcoming -%}
+    {%- assign d = ev.date | date: "%Y-%m-%d" -%}
+    {%- if d >= today -%}
+    <div class="event" data-date="{{ d }}">
+      <h3>{{ ev.title }}</h3>
+      <p class="when">{{ ev.date | date: "%A, %B %-d, %Y" }}{% if ev.time and ev.time != "" %} · {{ ev.time }}{% endif %}{% if ev.place and ev.place != "" %} · {{ ev.place }}{% endif %}</p>
+      {%- if ev.details and ev.details != "" %}<p>{{ ev.details }}</p>{% endif %}
+    </div>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- assign has_events = events_html | strip | size -%}
+{%- if has_events > 0 or draft %}
+<section data-upcoming{% if draft %} data-draft{% endif %}>
+  <div class="in narrow">
+    <h2>Upcoming Events</h2>
+    {{ events_html }}
+    {%- if has_events == 0 %}{% include still-needed.html text="Dates and events" %}{% endif %}
+  </div>
+</section>
+{%- endif %}
