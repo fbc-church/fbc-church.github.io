@@ -1,22 +1,18 @@
-# ─────────────────────────────────────────────────────────────
-#  Weekly events and upcoming events for the Calendar page.
-#  Edit this through Pages CMS ("Calendar events").
-#  Upcoming events disappear by themselves after their date.
-# ─────────────────────────────────────────────────────────────
-
+upcoming: []
 weekly:
   - name: Adult Sunday School
-    description: The adult Sunday school class is currently studying the book of Genesis. The class is led by elders and seasoned brothers. We encourage group discussion, interaction, and Scripture reading while edifying each other.
+    description: >-
+      The Sunday school class is before the main worship service and is led by
+      one fo the elders. We encourage group discussion, interaction, and
+      Scripture reading while edifying one another in God's word.
   - name: Discipleship Class
-    description: Discipleship class is critical to our ministry, as it instructs new believers on God’s word and their walk with the Lord.
+    description: >-
+      Discipleship class is critical to our ministry, as it instructs new
+      believers on God’s word and their walk with the Lord.
   - name: Wednesday Nights
-    description: Wednesday nights serve a vital role in our church. The whole family is welcome to come, enjoy a meal, fellowship, prayer, and study of God’s word. For God's glory, we use these mid-week meetings to build relationships, encourage the community, and grow in our understanding of eternal truths.
-
-# Each upcoming event needs a title and a date. Time, place and details are optional.
-upcoming: []
-#  Example:
-#  - title: Church Picnic
-#    date: 2027-06-12
-#    time: 12:00pm
-#    place: Church lawn
-#    details: Bring a dish to share.
+    description: >-
+      Wednesday nights serve a vital role in our church. The whole family is
+      welcome to come, enjoy a meal, fellowship, prayer, and study of God’s
+      word. For God's glory, we use these mid-week meetings to build
+      relationships, encourage the community, and grow in our understanding of
+      eternal truths.
