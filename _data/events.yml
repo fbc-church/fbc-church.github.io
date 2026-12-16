@@ -1,4 +1,16 @@
-upcoming: []
+upcoming:
+  - title: Made in His Image Conference - Day 1 - Begins
+    date: 2027-08-13
+    time: 6:00pm
+    place: FBC
+  - title: Made in His Image Conference - Day 2 - Morning Session
+    date: 2027-08-14
+    time: 9:00am
+    place: TBA
+  - title: Made in His Image Conference -Day 2 - Afternoon Session
+    date: 2027-08-14
+    time: 1:00pm
+    place: FBC
 weekly:
   - name: Family Sunday School
     description: >-
