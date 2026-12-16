@@ -342,3 +342,61 @@ a.tile .more { color: var(--link); }
   .cat-main { padding-bottom: 40px; }
 }
 @media (prefers-reduced-motion: reduce) { .qnav, .qnav.open { transition: none; } }
+
+/* Home: photo welcome. The church photo fills the first screen; name, Sunday
+   times and the two buttons sit over the darker lower part of the photo. */
+.home-hero { position: relative; overflow: hidden; isolation: isolate; color: #fff; background: var(--dark); min-height: min(calc(100svh - 120px), 820px); display: flex; align-items: flex-end; padding-top: 160px; padding-bottom: clamp(36px, 6vw, 72px); }
+.home-hero > .in { position: relative; z-index: 1; width: 100%; }
+.home-hero-media { position: absolute; inset: 0; z-index: -1; }
+.home-hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 45%; }
+.home-hero-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,14,12,0) 30%, rgba(10,14,12,.45) 55%, rgba(10,14,12,.86) 100%); }
+.home-hero h1 { color: #fff; font-size: clamp(42px, 7vw, 88px); margin: 2px 0 12px; text-shadow: 0 1px 24px rgba(0,0,0,.25); }
+.home-hero .eyebrow { color: #a8dcbd; }
+.hero-times { font-size: clamp(18px, 2.2vw, 22px); font-weight: 600; margin: 0; color: #fff; }
+.hero-times span + span::before { content: "·"; margin: 0 .55em; opacity: .7; }
+.hero-place { margin: 4px 0 18px; color: rgba(255,255,255,.85); font-size: 17px; }
+.home-hero .row { display: flex; flex-wrap: wrap; gap: 10px; }
+.home-hero .btn { margin: 0; }
+.btn.glass { background: rgba(255,255,255,.16); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.btn.glass:hover { background: rgba(255,255,255,.28); }
+.home-hero.no-photo { min-height: 0; padding-top: clamp(64px, 10vw, 120px); }
+.home-times { padding-top: 0; }
+@media (max-width: 600px) {
+  .home-hero { min-height: calc(100svh - 150px); padding-top: 120px; padding-bottom: 28px; }
+  .home-hero-media img { object-position: 22% 50%; }
+  .hero-times span { display: block; }
+  .hero-times span + span::before { content: none; }
+  .home-hero .row .btn { flex: 1 1 auto; padding: 0 18px; }
+  /* smaller strips above the menu on phones */
+  .banner { font-size: 13px; padding: 7px 14px; line-height: 1.35; }
+  .draft-note { font-size: 12px; padding: 4px 12px; }
+}
+/* Wide screens: keep the gable and stained glass in view on the left, words on the right */
+@media (min-width: 900px) {
+  .home-hero { align-items: center; padding-top: 72px; padding-bottom: 72px; min-height: min(calc(100vh - 120px), 760px); }
+  .home-hero-media img { object-position: 0% 42%; }
+  .home-hero-media::after { background: linear-gradient(90deg, rgba(10,14,12,0) 28%, rgba(10,14,12,.62) 52%, rgba(10,14,12,.86) 100%); }
+  .hero-copy { max-width: 500px; margin-left: auto; }
+  .home-hero h1 { font-size: clamp(48px, 5.4vw, 72px); }
+  .hero-times span { display: block; }
+  .hero-times span + span::before { content: none; }
+}
+/* Phones: the photo sits above the words, so the gable and window stay clear
+   and the buttons stay on the first screen. */
+@media (max-width: 899px) {
+  .home-hero { display: block; min-height: 0; padding: 0 0 28px; }
+  .home-hero-media { position: relative; inset: auto; z-index: 0; height: clamp(220px, 36svh, 420px); }
+  .home-hero-media img { object-position: 20% 30%; }
+  .home-hero-media::after { background: linear-gradient(180deg, rgba(10,14,12,0) 70%, var(--dark) 100%); }
+  .home-hero > .in { padding: 14px 24px 0; }
+  .home-hero h1 { font-size: clamp(36px, 9.5vw, 56px); margin: 0 0 10px; }
+  .hero-times { font-size: 17px; }
+  .hero-place { font-size: 15px; margin-bottom: 16px; }
+}
+
+/* What to Expect: a quotation typed in the forms (blockquote + a link line) */
+.wte blockquote { margin: 4px 0 28px; padding: 4px 0 4px 22px; border-left: 3px solid var(--green); }
+.wte blockquote p { font-family: var(--serif); font-size: clamp(19px, 2vw, 22px); line-height: 1.5; margin: 0 0 8px; color: var(--ink); }
+.wte blockquote p:last-child { font-family: var(--sans); font-size: 14px; margin: 0; }
+.wte blockquote p:last-child a { color: var(--muted); }
+.wte blockquote p:last-child a:hover { color: var(--link); }
