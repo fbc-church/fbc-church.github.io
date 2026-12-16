@@ -59,7 +59,8 @@
   <header class="site-header">
    <div class="bar">
     <a class="logo" href="{{ '/' | relative_url }}"><img src="{{ '/media/logo-tree.png' | relative_url }}" alt="" width="34" height="31">{{ s.church_name }}</a>
-    <nav aria-label="Main">
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-nav"><span class="menu-icon" aria-hidden="true"></span><span class="menu-label">Menu</span></button>
+    <nav aria-label="Main" id="site-nav">
       {%- assign nav = "About Us|/about/,What We Believe|/what-we-believe/,Sermons|/sermons/,Calendar|/calendar/,Contact|/contact/" | split: "," -%}
       {%- for item in nav -%}
         {%- assign parts = item | split: "|" -%}

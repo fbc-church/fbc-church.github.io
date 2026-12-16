@@ -221,3 +221,32 @@ document.querySelectorAll('.video-play').forEach(function (btn) {
     if (nav.classList.contains('open') && !nav.contains(e.target) && e.target !== openBtn) close();
   });
 })();
+
+// 6. Phone menu: the Menu button opens and closes the list of pages.
+(function () {
+  var header = document.querySelector('.site-header');
+  var btn = header && header.querySelector('.menu-btn');
+  var nav = header && header.querySelector('nav');
+  if (!btn || !nav) return;
+  var label = btn.querySelector('.menu-label');
+
+  function setOpen(open, returnFocus) {
+    header.classList.toggle('open', open);
+    document.documentElement.classList.toggle('menu-open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (label) label.textContent = open ? 'Close' : 'Menu';
+    if (open) { var first = nav.querySelector('a'); if (first) first.focus({ preventScroll: true }); }
+    else if (returnFocus) btn.focus();
+  }
+  btn.addEventListener('click', function () { setOpen(!header.classList.contains('open'), false); });
+  nav.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false, false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && header.classList.contains('open')) setOpen(false, true);
+  });
+  document.addEventListener('click', function (e) {
+    if (header.classList.contains('open') && !header.contains(e.target)) setOpen(false, false);
+  });
+  // Close if the screen becomes wide enough for the full menu.
+  var wide = window.matchMedia('(min-width: 800px)');
+  (wide.addEventListener ? wide.addEventListener.bind(wide, 'change') : wide.addListener.bind(wide))(function (m) { if (m.matches) setOpen(false, false); });
+})();

@@ -400,3 +400,32 @@ a.tile .more { color: var(--link); }
 .wte blockquote p:last-child { font-family: var(--sans); font-size: 14px; margin: 0; }
 .wte blockquote p:last-child a { color: var(--muted); }
 .wte blockquote p:last-child a:hover { color: var(--link); }
+
+/* Phones and small tablets: one slim bar with a Menu button; the links open
+   in a panel below it. Without JavaScript the links simply wrap as before. */
+.menu-btn { display: none; }
+@media (max-width: 799px) {
+  .js .site-header { position: sticky; top: 0; }
+  .js .site-header .bar { flex-wrap: nowrap; justify-content: space-between; padding: 4px 8px 4px 18px; }
+  .js .logo { white-space: nowrap; flex-shrink: 0; }
+  .js .menu-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; font: 500 15px var(--sans); color: var(--ink); cursor: pointer; }
+  .js .menu-btn:hover { background: rgba(0,0,0,.05); }
+  .menu-icon { position: relative; width: 18px; height: 12px; }
+  .menu-icon::before, .menu-icon::after { content: ""; position: absolute; left: 0; right: 0; height: 2px; border-radius: 2px; background: currentColor; transition: transform .25s ease, top .25s ease; }
+  .menu-icon::before { top: 1px; }
+  .menu-icon::after { top: 9px; }
+  .site-header.open .menu-icon::before { top: 5px; transform: rotate(45deg); }
+  .site-header.open .menu-icon::after { top: 5px; transform: rotate(-45deg); }
+  .js .site-header nav { position: absolute; left: 0; right: 0; top: 100%; display: block; padding: 6px 24px 22px; background: #fff; border-bottom: 1px solid rgba(0,0,0,.08); box-shadow: 0 24px 40px -24px rgba(0,0,0,.25); max-height: calc(100svh - 52px); overflow-y: auto; visibility: hidden; opacity: 0; transform: translateY(-6px); transition: opacity .2s ease, transform .2s ease, visibility 0s linear .2s; }
+  .js .site-header.open nav { visibility: visible; opacity: 1; transform: none; transition: opacity .2s ease, transform .2s ease; }
+  .js .site-header nav a { min-height: 54px; font-size: 21px; font-weight: 500; color: var(--ink); border-bottom: 1px solid rgba(0,0,0,.07); }
+  .js .site-header nav a:last-child { border-bottom: 0; }
+  .js .site-header nav a[aria-current="page"] { color: var(--green); font-weight: 600; }
+  .js .site-header nav a[aria-current="page"]::after { content: "•"; margin-left: 10px; font-size: 14px; }
+  html.menu-open, html.menu-open body { overflow: hidden; }
+  html.menu-open body::after { content: ""; position: fixed; inset: 0; z-index: 9; background: rgba(0,0,0,.2); }
+  html.menu-open .site-header { background: #fff; }
+}
+@media (max-width: 799px) and (prefers-reduced-motion: reduce) {
+  .js .site-header nav, .js .site-header.open nav, .menu-icon::before, .menu-icon::after { transition: none; }
+}
