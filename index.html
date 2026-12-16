@@ -6,24 +6,36 @@ description: "Freedom Baptist Church: A Reformed Fellowship. Sunday School 10:00
 {%- assign s = site.data.settings -%}
 {%- assign wed = site.data.settings.services | where: "day", "Wednesday" | first -%}
 
-<section class="hero center">
-  <div class="in">
+{%- assign hp = site.data.photos.home_top -%}
+{%- assign sundays = s.services | where: "day", "Sunday" -%}
+<section class="home-hero{% unless hp.image and hp.image != "" %} no-photo{% endunless %}">
+  {%- if hp.image and hp.image != "" %}
+  <div class="home-hero-media"><img src="{{ hp.image | relative_url }}" alt="{{ hp.description | escape }}" fetchpriority="high" decoding="async"></div>
+  {%- endif %}
+  <div class="in"><div class="hero-copy">
     <p class="eyebrow">{{ s.tagline }}</p>
     <h1>{{ s.church_name }}</h1>
-    <p class="sub">{{ s.address_line }}, {{ s.city_state_zip }}</p>
-    {% include times.html %}
+    <p class="hero-times">{% for svc in sundays %}<span>{{ svc.name }} {{ svc.time }}</span>{% endfor %}</p>
+    <p class="hero-place">{{ s.address_line }}, {{ s.city_state_zip }}</p>
     <div class="row">
       <a class="btn" href="{{ '/contact/' | relative_url }}">{{ s.visit_button }}</a>
-      <a class="more" href="{{ '/sermons/' | relative_url }}">Hear a Sermon</a>
+      <a class="btn glass" href="{{ '/sermons/' | relative_url }}">Hear a Sermon</a>
     </div>
-  </div>
+  </div></div>
 </section>
-{% include wide-photo.html slot="home_top" eager=true %}
 
 <section class="center reveal">
   <div class="in narrow">
     <p class="eyebrow">Purpose Statement</p>
     <p class="statement">The purpose of the church is to glorify the God of the Scriptures in promoting His worship, evangelizing sinners, and edifying saints.</p>
+  </div>
+</section>
+
+<section class="center reveal home-times">
+  <div class="in">
+    <p class="eyebrow">Weekly Services</p>
+    {% include times.html %}
+    <p><a class="more" href="{{ '/contact/' | relative_url }}">Directions and What to Expect</a></p>
   </div>
 </section>
 
