@@ -37,7 +37,7 @@ services:
     note: Potluck meal at 6:00pm
 
 # Main button on the Home page (the elders may change the wording).
-visit_button: Please visit us
+visit_button: Plan a Visit
 
 # Announcement banner across the top of the Home page.
 banner_on: true
