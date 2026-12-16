@@ -1,0 +1,317 @@
+# Pages CMS configuration: decides which forms editors see at https://app.pagescms.org
+# Layout, colors, fonts, the covenant, constitution, 1689 Confession and statement
+# of beliefs are deliberately NOT editable here. The scripts that generate the
+# Constitution, Confession and Catechism pages are kept outside this repository.
+
+media:
+  - name: photos
+    label: Photos
+    input: media
+    output: /media
+    categories: [image]
+    rename: safe
+  - name: documents
+    label: Documents
+    input: documents
+    output: /documents
+    categories: [document]
+    rename: safe
+
+settings:
+  content:
+    merge: true      # keep behind-the-scenes values the forms don't show
+  config: false      # hide this configuration from editors
+
+content:
+  - name: settings
+    label: Church details and times
+    type: file
+    path: _data/settings.yml
+    fields:
+      - name: draft_mode
+        label: Draft mode (turn OFF on launch day)
+        description: While on, the site shows a "draft preview" note, gray photo boxes and dashed "still needed" boxes, and asks search engines not to list it.
+        type: boolean
+      - name: banner_on
+        label: Show the announcement banner on the Home page
+        type: boolean
+      - name: banner_text
+        label: Banner wording
+        type: string
+      - name: banner_link
+        label: Banner link
+        description: "Where the banner goes when tapped, for example /conference/ or /calendar/"
+        type: string
+      - name: scripture_popups
+        label: Bible verse pop-ups on every page
+        description: Blue Letter Bible shows the verse when someone points at or taps a Bible reference, with a link to read it in context.
+        type: boolean
+      - name: bible_translation
+        label: Translation for the verse pop-ups
+        type: select
+        options:
+          values:
+            - { value: NKJV, label: "New King James Version (NKJV)" }
+            - { value: KJV, label: "King James Version (KJV)" }
+            - { value: LSB, label: "Legacy Standard Bible (LSB)" }
+            - { value: NASB20, label: "New American Standard Bible 2020 (NASB)" }
+            - { value: NASB95, label: "New American Standard Bible 1995 (NASB 1995)" }
+            - { value: ESV, label: "English Standard Version (ESV)" }
+      - name: services
+        label: Weekly services
+        description: Shown on the Home page and the Calendar page.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{name} – {time}"
+        fields:
+          - { name: name, label: Service name, type: string, required: true }
+          - { name: time, label: "Time as shown (for example 10:00am)", type: string, required: true }
+          - name: day
+            label: Day
+            type: select
+            options:
+              values: [Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday]
+          - { name: start, label: "Start time, 24-hour clock (for example 19:00), used by Google", type: string }
+          - { name: note, label: "Small note under the time (optional, for example: Potluck meal at 6:00pm)", type: string }
+      - { name: visit_button, label: Wording of the main Home page button, type: string }
+      - { name: church_name, label: Church name, type: string, required: true }
+      - { name: tagline, label: Tagline, type: string }
+      - { name: address_line, label: Street address, type: string }
+      - { name: city_state_zip, label: "Town, state and ZIP", type: string }
+      - { name: phone, label: Phone, type: string }
+      - { name: email, label: Email, type: string }
+      - { name: youtube_url, label: YouTube channel link, type: string }
+      - { name: sermons_url, label: '"Hear a Sermon" button link', type: string }
+      - { name: facebook_url, label: Facebook link, type: string }
+
+  - name: events
+    label: Calendar events
+    type: file
+    path: _data/events.yml
+    fields:
+      - name: upcoming
+        label: Upcoming events
+        description: Each event disappears by itself after its date.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{date} – {title}"
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: date, label: Date, type: date, required: true, options: { format: yyyy-MM-dd } }
+          - { name: time, label: "Time (optional, for example 6:00pm)", type: string }
+          - { name: place, label: Place (optional), type: string }
+          - { name: details, label: Details (optional), type: text }
+      - name: weekly
+        label: Weekly events
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{name}"
+        fields:
+          - { name: name, label: Name, type: string, required: true }
+          - { name: description, label: Description, type: text }
+
+  - name: elders
+    label: Elders
+    type: file
+    path: _data/elders.yml
+    fields:
+      - name: staff
+        label: Our Staff
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{name}"
+        fields:
+          - { name: name, label: Name, type: string, required: true }
+          - { name: title, label: Title, type: string }
+          - { name: photo, label: Photo (square works best), type: image, options: { media: photos } }
+          - { name: bio, label: Biography, type: text }
+          - { name: link_text, label: "Words in the biography to turn into a link (optional)", type: string }
+          - { name: link_url, label: "Link address (optional)", type: string }
+
+  - name: conference
+    label: Conference
+    type: file
+    path: _data/conference.yml
+    fields:
+      - name: show
+        label: Show the Conference page in the menu
+        description: Turn off after the conference is over.
+        type: boolean
+      - { name: cost, label: "Cost line (for example: There is no cost to attend.)", type: string }
+      - { name: status, label: "Status line (for example: Registration is open.)", type: string }
+      - name: registration_link
+        label: Registration link
+        description: Paste the link to the registration form. A "Register" button appears as soon as this is filled in.
+        type: string
+      - { name: date, label: "Dates as shown (for example August 13–14, 2027)", type: string }
+      - { name: days, label: "Days line (for example Friday & Saturday · 2-Day Conference)", type: string }
+      - { name: time, label: "Times (optional, for example 9:00am–4:00pm)", type: string }
+      - name: schedule
+        label: Sessions
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{when} – {where}"
+        fields:
+          - { name: when, label: "Day and time (for example Friday, 6pm)", type: string }
+          - { name: where, label: Place, type: string }
+      - { name: start_date, label: First day, type: date, options: { format: yyyy-MM-dd } }
+      - { name: end_date, label: Last day, type: date, options: { format: yyyy-MM-dd } }
+      - { name: title, label: Title, type: string }
+      - { name: subtitle, label: Subtitle, type: string }
+      - { name: eyebrow, label: Small line above the title, type: string }
+      - { name: theme, label: Theme line, type: string }
+      - { name: purpose, label: Purpose, type: text }
+      - { name: description, label: Short description (used by Google and link previews), type: text }
+      - name: speakers
+        label: Speakers
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{name}"
+        fields:
+          - { name: name, label: Name, type: string, required: true }
+          - { name: note, label: "Book or ministry (optional, shown in italics)", type: string }
+          - { name: church, label: Church or title, type: string }
+          - { name: place, label: "Town, state", type: string }
+          - { name: photo, label: Photo (optional, square), type: image, options: { media: photos } }
+      - name: topics
+        label: What We Will Explore
+        type: string
+        list: true
+      - { name: scripture, label: Scripture verse, type: string }
+      - { name: scripture_ref, label: Scripture reference, type: string }
+      - { name: poster, label: Poster image, type: image, options: { media: photos } }
+      - { name: poster_description, label: "Describe the poster in a sentence (read aloud to blind visitors)", type: string }
+
+  - name: photos
+    label: Photos
+    type: file
+    path: _data/photos.yml
+    fields:
+      - name: home_top
+        label: Home page – opening photo (first thing visitors see; use a bright, wide photo of the building)
+        type: object
+        fields:
+          - { name: image, label: Photo, type: image, options: { media: photos } }
+          - { name: description, label: "Describe the photo in a few words (read aloud to blind visitors)", type: string }
+      - name: wednesday
+        label: Home page – Wednesday Nights photo
+        type: object
+        fields:
+          - { name: image, label: Photo, type: image, options: { media: photos } }
+          - { name: description, label: "Describe the photo in a few words (read aloud to blind visitors)", type: string }
+      - name: find_us
+        label: Find Us – photo of the entrance or a map
+        type: object
+        fields:
+          - { name: image, label: Photo, type: image, options: { media: photos } }
+          - { name: description, label: "Describe the photo in a few words (read aloud to blind visitors)", type: string }
+      - name: believe
+        label: Home page – What We Believe background
+        type: object
+        fields:
+          - { name: image, label: Photo, type: image, options: { media: photos } }
+          - { name: description, label: "Describe the photo in a few words (read aloud to blind visitors)", type: string }
+      - name: about
+        label: About Us – top photo
+        type: object
+        fields:
+          - { name: image, label: Photo, type: image, options: { media: photos } }
+          - { name: description, label: "Describe the photo in a few words (read aloud to blind visitors)", type: string }
+      - name: believe_page
+        label: What We Believe – top photo
+        type: object
+        fields:
+          - { name: image, label: Photo, type: image, options: { media: photos } }
+          - { name: description, label: "Describe the photo in a few words (read aloud to blind visitors)", type: string }
+      - name: calendar
+        label: Calendar – top photo
+        type: object
+        fields:
+          - { name: image, label: Photo, type: image, options: { media: photos } }
+          - { name: description, label: "Describe the photo in a few words (read aloud to blind visitors)", type: string }
+      - name: contact
+        label: Contact – top photo
+        type: object
+        fields:
+          - { name: image, label: Photo, type: image, options: { media: photos } }
+          - { name: description, label: "Describe the photo in a few words (read aloud to blind visitors)", type: string }
+      - name: sermons
+        label: Sermons – top photo
+        type: object
+        fields:
+          - { name: image, label: Photo, type: image, options: { media: photos } }
+          - { name: description, label: "Describe the photo in a few words (read aloud to blind visitors)", type: string }
+      - name: covenant
+        label: Church Covenant – top photo
+        type: object
+        fields:
+          - { name: image, label: Photo, type: image, options: { media: photos } }
+          - { name: description, label: "Describe the photo in a few words (read aloud to blind visitors)", type: string }
+      - name: conference
+        label: Conference – photo behind the title (shown darkened so the words can be read)
+        type: object
+        fields:
+          - { name: image, label: Photo, type: image, options: { media: photos } }
+          - { name: description, label: "Describe the photo in a few words (read aloud to blind visitors)", type: string }
+
+      - name: confession
+        label: 1689 Confession page – top photo
+        type: object
+        fields:
+          - { name: image, label: Photo, type: image, options: { media: photos } }
+          - { name: description, label: "Describe the photo in a few words (read aloud to blind visitors)", type: string }
+      - name: catechism
+        label: Catechism page – top photo
+        type: object
+        fields:
+          - { name: image, label: Photo, type: image, options: { media: photos } }
+          - { name: description, label: "Describe the photo in a few words (read aloud to blind visitors)", type: string }
+      - name: constitution
+        label: Constitution page – top photo
+        type: object
+        fields:
+          - { name: image, label: Photo, type: image, options: { media: photos } }
+          - { name: description, label: "Describe the photo in a few words (read aloud to blind visitors)", type: string }
+
+  - name: solas
+    label: Five Solas pop-ups
+    type: file
+    path: _data/solas.yml
+    fields:
+      - name: solas
+        label: The Five Solas
+        description: Shown when someone points at or taps a sola on the Home and What We Believe pages. Keep the order.
+        type: object
+        list: true
+        fields:
+          - { name: latin, label: Latin name, type: string }
+          - { name: english, label: English name, type: string }
+          - name: says
+            label: Pop-up text (one short paragraph per line)
+            type: string
+            list: true
+
+  - name: text
+    label: Visitor text
+    type: file
+    path: _data/text.yml
+    fields:
+      - name: catechism_intro
+        label: Catechism introduction (top of the Catechism page and the What We Believe tile)
+        type: string
+      - name: what_to_expect
+        label: What to Expect (Contact page)
+        description: Only text the elders have approved. Use headings for each part. Leave empty to hide the section.
+        type: rich-text

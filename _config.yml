@@ -21,11 +21,6 @@ plugins:
 
 exclude:
   - README.md
-  - EDITING-GUIDE.md
-  - SETUP-GUIDE.md
-  - FOR-THE-ELDERS.md
-  - REGISTRATION-PLAN.md
-  - tools
   - Gemfile
   - Gemfile.lock
   - vendor
