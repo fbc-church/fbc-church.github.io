@@ -1,0 +1,125 @@
+# Sermons on the Sermons page. New videos are added automatically every night
+# from YouTube. Correct a title, series or preacher here (Pages CMS: "Sermons");
+# the automatic import never changes a sermon once it is listed.
+# Set hide: true for a video that is not a sermon.
+sermons:
+  - id: "Zo6saICsrgk"
+    date: 2026-08-30
+    title: "Satisfied In Christ | Ecclesiastes 6"
+    passage: "Ecclesiastes 6"
+    book: "Ecclesiastes"
+    series: "Ecclesiastes"
+    preacher: ""
+    hide: false
+  - id: "hP7MmTCA-V4"
+    date: 2026-09-06
+    title: "Lord’s Day Worship"
+    passage: ""
+    book: ""
+    series: ""
+    preacher: ""
+    hide: false
+  - id: "aXVc4OVvbP8"
+    date: 2026-09-13
+    title: "John 5:1–18"
+    passage: "John 5:1–18"
+    book: "John"
+    series: "John"
+    preacher: ""
+    hide: false
+  - id: "iHKeqGMz_Dg"
+    date: 2026-09-20
+    title: "Wisdom in a Fallen World | Ecclesiastes 7"
+    passage: "Ecclesiastes 7"
+    book: "Ecclesiastes"
+    series: "Ecclesiastes"
+    preacher: ""
+    hide: false
+  - id: "kQNjnHPAkpo"
+    date: 2026-10-03
+    title: "John 5:18–27"
+    passage: "John 5:18–27"
+    book: "John"
+    series: "John"
+    preacher: ""
+    hide: false
+  - id: "Eq26JTTnNZs"
+    date: 2026-10-05
+    title: "Romans 1:17"
+    passage: "Romans 1:17"
+    book: "Romans"
+    series: "Romans"
+    preacher: ""
+    hide: false
+  - id: "Gi4CGPS9YpE"
+    date: 2026-10-11
+    title: "Romans 1:16–17"
+    passage: "Romans 1:16–17"
+    book: "Romans"
+    series: "Romans"
+    preacher: ""
+    hide: false
+  - id: "lNcHiE1pNp8"
+    date: 2026-10-18
+    title: "2 Timothy 3:14–17"
+    passage: "2 Timothy 3:14–17"
+    book: "2 Timothy"
+    series: "2 Timothy"
+    preacher: ""
+    hide: false
+  - id: "QOvWPTRAfUk"
+    date: 2026-11-08
+    title: "John 5:19–29"
+    passage: "John 5:19–29"
+    book: "John"
+    series: "John"
+    preacher: ""
+    hide: false
+  - id: "CNfUyh0OUYA"
+    date: 2026-11-15
+    title: "Man’s Wisdom, and the Peace of the Sovereignty of God | Ecclesiastes 8"
+    passage: "Ecclesiastes 8"
+    book: "Ecclesiastes"
+    series: "Ecclesiastes"
+    preacher: ""
+    hide: false
+  - id: "0OSIWqc36eU"
+    date: 2026-11-22
+    title: "John 5:30–47"
+    passage: "John 5:30–47"
+    book: "John"
+    series: "John"
+    preacher: ""
+    hide: false
+  - id: "9ugUyZzDzgQ"
+    date: 2026-11-22
+    title: "John 1:35–51"
+    passage: "John 1:35–51"
+    book: "John"
+    series: "John"
+    preacher: ""
+    hide: false
+  - id: "kkTrGiH7C7M"
+    date: 2026-11-22
+    title: "Thinking Vertically Ecclesiastes 4"
+    passage: "Ecclesiastes 4"
+    book: "Ecclesiastes"
+    series: "Ecclesiastes"
+    preacher: ""
+    hide: false
+  - id: "t06OgvwQYOs"
+    date: 2026-11-22
+    title: "Lord’s Day Worship"
+    passage: ""
+    book: ""
+    series: ""
+    preacher: ""
+    hide: false
+  - id: "g3P7efKLWFU"
+    date: 2026-12-06
+    title: "John 6:15-28 The Lord of the Storm"
+    passage: "John 6:15–28"
+    book: "John"
+    series: "John"
+    preacher: ""
+    hide: false

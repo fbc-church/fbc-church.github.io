@@ -1,0 +1,8 @@
+{%- comment -%}
+  A note for the elders, shown only in draft mode. Use it where the wording is a
+  sensible guess that the elders must confirm before launch.
+  Usage: include confirm.html text="How long does the worship service usually last?"
+{%- endcomment -%}
+{%- if site.data.settings.draft_mode -%}
+<div class="todo"><b>Elders to confirm</b>{{ include.text }}</div>
+{%- endif -%}

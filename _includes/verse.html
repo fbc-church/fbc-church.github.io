@@ -1,0 +1,9 @@
+{%- comment -%}
+  A Bible verse in the style of the gospel tract: italic serif, a gold rule on the left,
+  the reference in gold capitals. The reference gets a verse pop-up from Blue Letter Bible.
+  Usage: include verse.html text="For the wages of sin is death …" ref="Romans 6:23"
+{%- endcomment -%}
+<figure class="verse">
+  <blockquote><p>{{ include.text }}</p></blockquote>
+  <figcaption>{{ include.ref }}</figcaption>
+</figure>

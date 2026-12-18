@@ -1,0 +1,35 @@
+# Every night, add any new sermons from the church's YouTube channel to the
+# website's sermon list. GitHub Pages then rebuilds the site by itself.
+name: Add new sermons
+
+on:
+  schedule:
+    - cron: "30 7 * * *"   # 2:30am Eastern (3:30am in summer)
+  workflow_dispatch: {}    # "Run workflow" button on GitHub, to update right away
+
+permissions:
+  contents: write
+
+env:
+  # Where the website lives in this repository. While the rebuilt site is being
+  # previewed it is "new-site"; on launch day change this to "."
+  SITE_DIR: "."
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Add new sermons
+        run: python3 "$SITE_DIR/_scripts/import_sermons.py" "$SITE_DIR/_data/sermons.yml"
+      - name: Save
+        run: |
+          if git diff --quiet; then echo "Nothing new."; exit 0; fi
+          git config user.name "Sermon import"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$SITE_DIR/_data/sermons.yml"
+          git commit -m "Add new sermons from YouTube"
+          git push

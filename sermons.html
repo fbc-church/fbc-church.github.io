@@ -2,17 +2,69 @@
 layout: default
 title: Sermons
 permalink: /sermons/
-description: "Sermons from Freedom Baptist Church in Freedom, NY: verse by verse preaching from the Scriptures, on our YouTube channel."
+description: "Sermons from Freedom Baptist Church in Freedom, NY: verse-by-verse preaching through books of the Bible. Browse by book, series and date, or search."
 seo_title: "Sermons · Freedom Baptist Church, Freedom NY"
 ---
-{% include page-hero.html slot="sermons" title="Sermons" %}
+{%- assign s = site.data.settings -%}
+{%- assign all = site.data.sermons.sermons | where_exp: "x", "x.hide != true" | sort: "date" | reverse -%}
+{%- assign latest = all | first -%}
+{%- assign books = all | map: "book" | uniq -%}
 
-<section class="gray center">
-  <div class="in">
-    <p>All of our sermons are available on our YouTube channel.</p>
-    {% include sermon-player.html %}
-    <a class="btn" href="{{ site.data.settings.sermons_url }}" rel="noopener">Hear a Sermon</a>
+<section class="page-head center">
+  <div class="in narrow">
+    <p class="eyebrow">Verse by Verse</p>
+    <h1>Sermons</h1>
+    <p class="sub">We preach through whole books of the Bible, one passage at a time, so the Bible sets the agenda.</p>
   </div>
 </section>
 
+<section class="no-top center">
+  <div class="in">
+    {%- if latest %}
+    {%- capture latest_title %}{{ latest.title }} · {{ latest.date | date: "%B %-d, %Y" }}{% endcapture %}
+    {% include sermon-player.html id=latest.id title=latest_title %}
+    {%- else %}
+    {% include sermon-player.html %}
+    {%- endif %}
+  </div>
+</section>
+
+{%- if all.size > 0 %}
+<section class="gray">
+  <div class="in">
+    <h2 class="center">Sermon Library</h2>
+    <form class="sermon-filters" role="search" onsubmit="return false">
+      <label>Search<input type="search" id="sermon-q" placeholder="Title or passage, for example John 5" autocomplete="off"></label>
+      <label>Book of the Bible
+        <select id="sermon-book">
+          <option value="">All books</option>
+          {%- for b in books %}{% if b != "" %}<option>{{ b }}</option>{% endif %}{% endfor %}
+        </select>
+      </label>
+    </form>
+    {%- if latest.series != "" %}
+    <p class="center series-now">Now preaching: <button type="button" class="linkish" data-book="{{ latest.book }}">{{ latest.series }}</button></p>
+    {%- endif %}
+    <ul class="sermon-list" id="sermon-list">
+      {%- for x in all %}
+      <li data-book="{{ x.book }}" data-text="{{ x.title | downcase | escape }} {{ x.passage | downcase }} {{ x.series | downcase }} {{ x.preacher | downcase }}">
+        <a href="https://www.youtube.com/watch?v={{ x.id }}" data-video="{{ x.id }}" data-title="{{ x.title | escape }} · {{ x.date | date: '%B %-d, %Y' }}" rel="noopener">
+          <img src="https://i.ytimg.com/vi/{{ x.id }}/mqdefault.jpg" alt="" loading="lazy" decoding="async" width="320" height="180">
+          <span class="s-meta">
+            <span class="s-title">{{ x.title }}</span>
+            <span class="s-sub">{{ x.date | date: "%B %-d, %Y" }}{% if x.passage != "" %}{% unless x.title contains x.passage %} · {{ x.passage }}{% endunless %}{% endif %}{% if x.preacher != "" %} · {{ x.preacher }}{% endif %}</span>
+          </span>
+        </a>
+      </li>
+      {%- endfor %}
+    </ul>
+    <p class="center muted" id="sermon-none" hidden>No sermons match. Try another word or book.</p>
+    <p class="center"><a class="more" href="{{ s.sermons_url }}" rel="noopener">Every service on YouTube</a></p>
+    {% include confirm.html text="The library fills itself every night from YouTube. Add the preacher’s name, and fix any title, in Pages CMS under “Sermons”." %}
+  </div>
+</section>
+{%- endif %}
+
 {% include feature-quote.html p="22.5" text="The reading of the Scriptures, preaching, and hearing the Word of God … are all parts of religious worship of God, to be performed in obedience to him, with understanding, faith, reverence, and godly fear …" %}
+
+{% include gospel-band.html %}

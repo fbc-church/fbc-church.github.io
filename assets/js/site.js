@@ -24,22 +24,30 @@ document.querySelectorAll('.video-play').forEach(function (btn) {
   }
   function maybeEmbed() { if (near && lookedUp) embed(false); }
 
+  function showThumb() {
+    // Try the sharpest thumbnail first; YouTube sends a tiny gray image when a size doesn't exist.
+    var img = btn.querySelector('.video-thumb');
+    var sizes = ['maxresdefault', 'sddefault', 'hqdefault'];
+    function next() { var n = sizes.shift(); if (n) img.src = 'https://i.ytimg.com/vi/' + videoId + '/' + n + '.jpg'; }
+    img.onerror = next;
+    img.onload = function () {
+      if (img.naturalWidth <= 120) return next();
+      img.hidden = false; btn.classList.add('has-thumb');
+    };
+    next();
+  }
+
+  // A chosen sermon (data-video): no need to ask YouTube which video is newest.
+  if (btn.dataset.video) {
+    videoId = btn.dataset.video; lookedUp = true; showThumb();
+  } else
   fetch(oembed + encodeURIComponent('https://www.youtube.com/playlist?list=' + playlist), { credentials: 'omit' })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (d) {
       var m = d && d.thumbnail_url && d.thumbnail_url.match(/\/vi\/([\w-]{11})\//);
       if (!m) return;
       videoId = m[1];
-      // Try the sharpest thumbnail first; YouTube sends a tiny gray image when a size doesn't exist.
-      var img = btn.querySelector('.video-thumb');
-      var sizes = ['maxresdefault', 'sddefault', 'hqdefault'];
-      function next() { var n = sizes.shift(); if (n) img.src = 'https://i.ytimg.com/vi/' + videoId + '/' + n + '.jpg'; }
-      img.onerror = next;
-      img.onload = function () {
-        if (img.naturalWidth <= 120) return next();
-        img.hidden = false; btn.classList.add('has-thumb');
-      };
-      next();
+      showThumb();
       return fetch(oembed + encodeURIComponent('https://www.youtube.com/watch?v=' + videoId), { credentials: 'omit' })
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (v) {
@@ -64,17 +72,16 @@ document.querySelectorAll('.video-play').forEach(function (btn) {
   btn.addEventListener('click', function () { embed(true); });
 });
 
-// 2. Upcoming events: hide events whose date has passed (between site rebuilds),
-//    and hide the whole "Upcoming Events" section when none are left.
+// 2. Dates: between site rebuilds, hide events whose date has passed, and the
+//    announcement banner once its "until" date has passed.
 (function () {
-  var box = document.querySelector('[data-upcoming]');
-  if (!box) return;
   var today = new Date(); today.setHours(0, 0, 0, 0);
-  box.querySelectorAll('[data-date]').forEach(function (ev) {
-    var d = new Date(ev.dataset.date + 'T23:59:59');
-    if (d < today) ev.remove();
+  function past(iso) { return new Date(iso + 'T23:59:59') < today; }
+  document.querySelectorAll('[data-upcoming] [data-date]').forEach(function (ev) {
+    if (past(ev.dataset.date)) ev.remove();
   });
-  if (!box.querySelector('[data-date]') && !box.hasAttribute('data-draft')) box.remove();
+  var banner = document.querySelector('.banner[data-until]');
+  if (banner && past(banner.dataset.until)) banner.remove();
 })();
 
 // 3. Gentle motion, skipped for visitors who ask their device to reduce motion.
@@ -249,4 +256,103 @@ document.querySelectorAll('.video-play').forEach(function (btn) {
   // Close if the screen becomes wide enough for the full menu.
   var wide = window.matchMedia('(min-width: 800px)');
   (wide.addEventListener ? wide.addEventListener.bind(wide, 'change') : wide.addListener.bind(wide))(function (m) { if (m.matches) setOpen(false, false); });
+})();
+
+// 7. Sermon library: search, filter by book, and play a sermon in the player at the top.
+(function () {
+  var list = document.getElementById('sermon-list');
+  if (!list) return;
+  var q = document.getElementById('sermon-q');
+  var book = document.getElementById('sermon-book');
+  var none = document.getElementById('sermon-none');
+  var items = Array.prototype.slice.call(list.children);
+
+  function filter() {
+    var phrase = q.value.toLowerCase().replace(/[–—]/g, '-').replace(/\s+/g, ' ').trim();
+    // Words match anywhere; a number must follow its book ("john 5" finds John 5, not John 6:15).
+    var words = phrase.split(' ').filter(function (w) { return w && !/^\d/.test(w); });
+    var b = book.value, shown = 0;
+    items.forEach(function (li) {
+      var text = li.dataset.text.replace(/[–—]/g, '-');
+      var hasNumber = /(^|\s)\d/.test(phrase);
+      var match = !phrase || (hasNumber
+        ? new RegExp('(^|[^\\w])' + phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?!\\d)').test(text)
+        : words.every(function (w) { return text.indexOf(w) !== -1; }));
+      var ok = (!b || li.dataset.book === b) && match;
+      li.hidden = !ok; if (ok) shown++;
+    });
+    none.hidden = shown > 0;
+  }
+  q.addEventListener('input', filter);
+  book.addEventListener('change', filter);
+  document.querySelectorAll('[data-book]').forEach(function (el) {
+    if (el.tagName !== 'BUTTON') return;
+    el.addEventListener('click', function () { book.value = el.dataset.book; q.value = ''; filter(); list.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  });
+
+  // Play in the page rather than leaving for YouTube.
+  list.addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-video]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    var player = document.getElementById('player');
+    if (!player) return;
+    e.preventDefault();
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.video + '?rel=0&playsinline=1&autoplay=1';
+    f.title = a.dataset.title;
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    player.innerHTML = ''; player.appendChild(f);
+    var t = player.nextElementSibling;
+    if (t && t.classList.contains('video-title')) { t.textContent = a.dataset.title; t.hidden = false; }
+    list.querySelectorAll('a[aria-current]').forEach(function (x) { x.removeAttribute('aria-current'); });
+    a.setAttribute('aria-current', 'true');
+    player.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+})();
+
+// 8. Visit and contact forms. With a form service set up, send in the background and
+//    say thank you. Without one, open the visitor's email app with the message filled in.
+(function () {
+  var forms = document.querySelectorAll('form[data-form]');
+  if (!forms.length) return;
+  var topic = new URLSearchParams(location.search).get('topic');
+
+  forms.forEach(function (form) {
+    var sel = form.querySelector('select[name="topic"]');
+    if (sel && topic) { sel.value = topic; }
+    if (topic && form.closest('section')) {
+      var msg = form.querySelector('textarea');
+      if (topic === 'elder' || topic === 'gospel') setTimeout(function () { msg && msg.focus({ preventScroll: false }); }, 300);
+    }
+
+    form.addEventListener('submit', function (e) {
+      if (form.querySelector('[name="_gotcha"]').value) { e.preventDefault(); return; }
+      var data = new FormData(form);
+      var done = form.querySelector('.form-done');
+
+      if (form.dataset.mailto) {
+        e.preventDefault();
+        var labels = { name: 'Name', email: 'Email', phone: 'Phone', sunday: 'Which Sunday', party: 'Who is coming', topic: 'About', message: 'Message' };
+        var body = [];
+        data.forEach(function (v, k) {
+          if (k.charAt(0) === '_' || !v) return;
+          if (k === 'topic' && sel) v = sel.options[sel.selectedIndex].text;
+          body.push((labels[k] || k) + ': ' + v);
+        });
+        location.href = 'mailto:' + form.dataset.mailto +
+          '?subject=' + encodeURIComponent(data.get('_subject') || 'Website message') +
+          '&body=' + encodeURIComponent(body.join('\n\n'));
+        return;
+      }
+
+      if (!window.fetch) return; // older browsers post the form normally
+      e.preventDefault();
+      var btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true; btn.textContent = 'Sending…';
+      fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+        .then(function (r) { if (!r.ok) throw new Error(); form.classList.add('sent'); done.hidden = false; done.focus && done.setAttribute('tabindex', '-1'); done.focus(); })
+        .catch(function () { btn.disabled = false; btn.textContent = 'Try Again'; alert('Sorry, the message did not send. Please call or email us instead.'); });
+    });
+  });
 })();

@@ -1,16 +1,15 @@
 {%- comment -%}
-  Shows the newest video from the church's YouTube channel. YouTube's
-  privacy-enhanced player (youtube-nocookie.com) is loaded just before it
-  scrolls into view, so one tap plays the sermon in every browser.
-  "UU..." is the channel's automatic "all uploads" playlist.
-  On page load, the newest video's thumbnail and title are looked up from
-  YouTube (no cookies) so visitors see which sermon it is.
+  A YouTube player for a sermon. Without "id" it shows the newest video on the church's
+  channel ("UU..." is the channel's automatic "all uploads" playlist). With id="…" it
+  shows that video. YouTube's privacy-enhanced player (youtube-nocookie.com) is loaded
+  just before it scrolls into view, so one tap plays the sermon in every browser.
+  Usage: include sermon-player.html  or  include sermon-player.html id="Zo6saICsrgk" title="…"
 {%- endcomment -%}
-<div class="video">
-  <button type="button" class="video-play" data-playlist="UUf_sQnZMddW3t73GWWN9Hcw" aria-label="Play the latest sermon">
+<div class="video" id="player">
+  <button type="button" class="video-play" data-playlist="UUf_sQnZMddW3t73GWWN9Hcw"{% if include.id %} data-video="{{ include.id }}"{% endif %} aria-label="Play the latest sermon{% if include.title %}: {{ include.title | escape }}{% endif %}">
     <img class="video-thumb" alt="" hidden>
     <span class="play-icon" aria-hidden="true"></span>
     <span class="video-label">Play the latest sermon</span>
   </button>
 </div>
-<p class="video-title" hidden></p>
+<p class="video-title"{% unless include.title %} hidden{% endunless %}>{{ include.title }}</p>

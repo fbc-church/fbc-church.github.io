@@ -40,7 +40,7 @@
   <meta property="og:image:alt" content="{% if page.image %}{{ page.title | escape }}{% else %}{{ site.data.photos.home_top.description | escape }}{% endif %}">
   <meta name="twitter:card" content="summary_large_image">
   {%- endif %}
-  <meta name="theme-color" content="#1F3D2E">
+  <meta name="theme-color" content="#162033">
   <link rel="icon" href="{{ '/assets/favicon.png' | relative_url }}" type="image/png">
   <link rel="apple-touch-icon" href="{{ '/assets/apple-touch-icon.png' | relative_url }}">
   <link rel="preload" href="{{ '/assets/fonts/EBGaramond-500.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
@@ -61,10 +61,10 @@
     <a class="logo" href="{{ '/' | relative_url }}"><img src="{{ '/media/logo-tree.png' | relative_url }}" alt="" width="34" height="31">{{ s.church_name }}</a>
     <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-nav"><span class="menu-icon" aria-hidden="true"></span><span class="menu-label">Menu</span></button>
     <nav aria-label="Main" id="site-nav">
-      {%- assign nav = "About Us|/about/,What We Believe|/what-we-believe/,Sermons|/sermons/,Calendar|/calendar/,Contact|/contact/" | split: "," -%}
+      {%- assign nav = "Plan Your Visit|/contact/,About|/about/,Beliefs|/what-we-believe/,Sermons|/sermons/,Calendar|/calendar/,Contact|/contact/" | split: "," -%}
       {%- for item in nav -%}
         {%- assign parts = item | split: "|" -%}
-        <a href="{{ parts[1] | relative_url }}"{% if page.url == parts[1] or page.section == parts[1] %} aria-current="page"{% endif %}>{{ parts[0] }}</a>
+        <a href="{{ parts[1] | relative_url }}"{% if forloop.first %} class="nav-visit"{% elsif page.url == parts[1] or page.section == parts[1] %} aria-current="page"{% endif %}>{{ parts[0] }}</a>
       {%- endfor -%}
       {%- if conf.show -%}
         <a href="{{ '/conference/' | relative_url }}"{% if page.url == '/conference/' %} aria-current="page"{% endif %}>Conference</a>
@@ -77,15 +77,51 @@
     {{ content }}
   </main>
 
+  {%- assign tel = s.phone | remove: '(' | remove: ')' | remove: ' ' | remove: '-' | prepend: '+1' -%}
   <footer class="site-footer">
-    <p>{{ s.church_name }}: {{ s.tagline }}</p>
-    <p>{{ s.address_line }}, {{ s.city_state_zip }}<br>
-      <a href="tel:{{ s.phone | remove: '(' | remove: ')' | remove: ' ' | remove: '-' | prepend: '+1' }}">{{ s.phone }}</a> ·
-      <a href="mailto:{{ s.email }}">{{ s.email }}</a></p>
+    <div class="foot-grid">
+      <div>
+        <p class="foot-name">{{ s.church_name }}</p>
+        <p class="foot-tag">{{ s.tagline }}</p>
+        <p>{{ s.address_line }}<br>{{ s.city_state_zip }}<br>
+          <a href="tel:{{ tel }}">{{ s.phone }}</a><br>
+          <a href="mailto:{{ s.email }}">{{ s.email }}</a></p>
+        <p><a class="more" href="https://www.google.com/maps/search/?api=1&amp;query={{ s.address_line | append: ', ' | append: s.city_state_zip | url_encode }}" rel="noopener">Directions</a></p>
+      </div>
+      <div>
+        <p class="foot-h">When We Meet</p>
+        {%- assign days = "Sunday,Wednesday" | split: "," %}
+        {%- for d in days %}
+        {%- assign list = s.services | where: "day", d %}
+        {%- if list.size > 0 %}
+        <p class="foot-day">{{ d }}</p>
+        <ul class="foot-times">
+          {%- for svc in list %}{% if svc.note and svc.note != "" %}<li>{{ svc.note }}</li>{% endif %}<li><b>{{ svc.time }}</b> {{ svc.name }}</li>{% endfor %}
+        </ul>
+        {%- endif %}
+        {%- endfor %}
+        <p><a class="more" href="{{ '/contact/' | relative_url }}">Plan Your Visit</a></p>
+      </div>
+      <div>
+        <p class="foot-h">Read</p>
+        <ul class="foot-links">
+          <li><a href="{{ '/gospel/' | relative_url }}"><b>The Gospel</b></a></li>
+          <li><a href="{{ '/what-we-believe/' | relative_url }}">What We Believe</a></li>
+          <li><a href="{{ '/about/' | relative_url }}#history">Our History</a></li>
+          <li><a href="{{ '/sermons/' | relative_url }}">Sermons</a></li>
+          <li><a href="{{ '/confession/' | relative_url }}">1689 Confession</a></li>
+          <li><a href="{{ '/catechism/' | relative_url }}">Baptist Catechism</a></li>
+          <li><a href="{{ '/covenant/' | relative_url }}">Church Covenant</a></li>
+          <li><a href="{{ '/constitution/' | relative_url }}">Constitution</a></li>
+          {%- if conf.show %}<li><a href="{{ '/conference/' | relative_url }}">{{ conf.title }} Conference</a></li>{% endif %}
+        </ul>
+      </div>
+    </div>
     <p class="social">
       {%- if s.youtube_url != "" %}<a href="{{ s.youtube_url }}" rel="noopener">YouTube</a>{% endif -%}
       {%- if s.facebook_url != "" %}<a href="{{ s.facebook_url }}" rel="noopener">Facebook</a>{% endif -%}
     </p>
+    <p class="sdg">Soli Deo Gloria</p>
   </footer>
   <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
   {%- if s.scripture_popups %}

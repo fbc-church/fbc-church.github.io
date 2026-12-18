@@ -315,3 +315,25 @@ content:
         label: What to Expect (Contact page)
         description: Only text the elders have approved. Use headings for each part. Leave empty to hide the section.
         type: rich-text
+
+  - name: sermons
+    label: Sermons
+    type: file
+    path: _data/sermons.yml
+    fields:
+      - name: sermons
+        label: Sermons (new ones are added from YouTube every night)
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{date} – {title}"
+        fields:
+          - { name: id, label: YouTube video ID (do not change), type: string, required: true }
+          - { name: date, label: Date preached, type: date, options: { format: yyyy-MM-dd } }
+          - { name: title, label: Title, type: string }
+          - { name: passage, label: "Passage (for example John 5:1–18)", type: string }
+          - { name: book, label: Book of the Bible, type: string }
+          - { name: series, label: Series, type: string }
+          - { name: preacher, label: Preacher, type: string }
+          - { name: hide, label: Hide (not a sermon), type: boolean }

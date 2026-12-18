@@ -21,8 +21,8 @@ redirect_from: [/my-account, /my-account/]
     <p class="hero-times">{% for svc in sundays %}<span>{{ svc.name }} {{ svc.time }}</span>{% endfor %}</p>
     <p class="hero-place">{{ s.address_line }}, {{ s.city_state_zip }}</p>
     <div class="row">
-      <a class="btn" href="{{ '/contact/' | relative_url }}">{{ s.visit_button }}</a>
-      <a class="btn glass" href="{{ '/sermons/' | relative_url }}">Hear a Sermon</a>
+      <a class="btn light" href="{{ '/contact/' | relative_url }}">{{ s.visit_button }}</a>
+      <a class="btn glass" href="{{ '/gospel/' | relative_url }}">The Gospel</a>
     </div>
   </div></div>
 </section>
@@ -84,7 +84,8 @@ redirect_from: [/my-account, /my-account/]
     <p class="cite"><a href="{{ '/confession/#chapter-1-1' | relative_url }}">The 1689 Baptist Confession of Faith, 1.1</a></p>
   </div>
   <div class="in reveal">
-    {% include solas.html suffix="-home" %}
+    {% include solas.html latin=true suffix="-home" %}
+    <p class="hint-line">Hover over or tap a sola to read more.</p>
     <p><a class="more" href="{{ '/what-we-believe/' | relative_url }}">Learn More</a></p>
   </div>
 </section>
@@ -102,8 +103,10 @@ redirect_from: [/my-account, /my-account/]
     <h2>Sermons</h2>
     <p>All of our sermons are available on our YouTube channel.</p>
     {% include sermon-player.html %}
-    <a class="btn" href="{{ s.sermons_url }}" rel="noopener">Hear a Sermon</a>
+    <a class="btn" href="{{ '/sermons/' | relative_url }}">All Sermons</a>
   </div>
 </section>
+
+{% include gospel-band.html %}
 
 {% include find-us.html %}
